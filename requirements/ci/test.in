@@ -9,8 +9,8 @@
 #     requirements/ci/test.in -o requirements/ci/test.txt
 cryptography>=42
 pytest>=8
-fastapi>=0.162.5
+fastapi>=0.165.0
 starlette>=1.7.0
-httpx>=0.28.1
+httpx>=0.29.0
 hatchling
 editables
