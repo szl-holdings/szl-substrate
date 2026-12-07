@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "szl-substrate"
-version = "0.1.0"
+version = "0.1.1"
 description = "Installable shared substrate for a11oy + killinchu — eliminates 69-file source duplication. First modules: DSSE/ECDSA-P256-SHA256 signing (cosign-compatible, UNSIGNED-honest fallback), ECE/Brier calibration tracking (pure-Python), and governed reasoning-brain scaffolding. Λ = Conjecture 1 (advisory). SLSA L1 honest · L2 roadmap · Apache-2.0."
 readme = "README.md"
 license = { text = "Apache-2.0" }
@@ -86,6 +86,8 @@ Homepage = "https://github.com/szl-holdings/szl-substrate"
 Source = "https://github.com/szl-holdings/szl-substrate"
 Repository = "https://github.com/szl-holdings/szl-substrate"
 Issues = "https://github.com/szl-holdings/szl-substrate/issues"
+Hugging Face = "https://huggingface.co/SZLHOLDINGS"
+
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/szl_substrate"]
