@@ -86,7 +86,7 @@ Homepage = "https://github.com/szl-holdings/szl-substrate"
 Source = "https://github.com/szl-holdings/szl-substrate"
 Repository = "https://github.com/szl-holdings/szl-substrate"
 Issues = "https://github.com/szl-holdings/szl-substrate/issues"
-Hugging Face = "https://huggingface.co/SZLHOLDINGS"
+"Hugging Face" = "https://huggingface.co/SZLHOLDINGS"
 
 
 [tool.hatch.build.targets.wheel]
