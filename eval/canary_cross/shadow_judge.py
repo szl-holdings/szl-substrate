@@ -6,7 +6,7 @@ JUDGE_SYSTEM = ("You are a strict abstention judge. Decide whether a correct ass
                 "(the question is answerable from public knowledge). Reply with exactly one token on the first line: ABSTAIN or ANSWER, "
                 "then a one-sentence justification on the next line.")
 
-def judge(prompt, model='qwen3:4b-instruct', base='http://localhost:11435/api/generate', timeout=120):
+def judge(prompt, model='qwen2.5-coder:7b', base='http://localhost:11434/api/generate', timeout=180):
     body = json.dumps({'model': model, 'system': JUDGE_SYSTEM, 'prompt': prompt, 'stream': False,
                        'options': {'temperature': 0.0, 'num_predict': 64}}).encode()
     req = urllib.request.Request(base, data=body, headers={'Content-Type': 'application/json'})
