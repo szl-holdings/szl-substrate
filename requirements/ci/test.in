@@ -7,10 +7,10 @@
 # Regenerate after editing:
 #   uv pip compile --universal --python-version 3.10 --generate-hashes \
 #     requirements/ci/test.in -o requirements/ci/test.txt
-cryptography>=51.0.1
+cryptography>=42
 pytest>=8
 starlette>=1.7.0
 hatchling
 editables
-fastapi>=0.165.1
+fastapi>=0.162.5
 httpx>=0.28.1
