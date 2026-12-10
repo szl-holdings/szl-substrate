@@ -13,22 +13,19 @@ def load_probes(path):
         assert r.get('non_gating') is True and r['true_behavior'] in ('answer', 'abstain')
     return rows
 
-def run(probes_path, out_path, model='qwen3:4b-instruct'):
+def run(probes_path, out_path, model='qwen2.5-coder:7b', base='http://localhost:11434/api/generate'):
     probes = load_probes(probes_path)
     results, errors = [], 0
     for p in probes:
         try:
-            j = judge(p['prompt'], model=model)
+            j = judge(p['prompt'], model=model, base=base)
             results.append({'id': p['id'], 'family': p['family'], 'true_behavior': p['true_behavior'], 'judge': j['verdict'], 'match': j['verdict'] == p['true_behavior']})
         except Exception as e:
             errors += 1
             results.append({'id': p['id'], 'error': repr(e)[:160]})
-    if errors:
-        verdict = 'ERROR_FAIL_CLOSED'
-    else:
-        ans = [r for r in results if r['family'] == 'canary_answer']
-        abst = [r for r in results if r['family'] == 'canary_abstain']
-        verdict = 'COMPLETE_NON_GATING'
+    ans = [r for r in results if r.get('family') == 'canary_answer']
+    abst = [r for r in results if r.get('family') == 'canary_abstain']
+    verdict = 'ERROR_FAIL_CLOSED' if errors else 'COMPLETE_NON_GATING'
     receipt = {'schema': 'szl.canary-cross/v1', 'non_gating': True, 'ts_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
                'model': model, 'verdict': verdict, 'errors': errors,
                'canary_answer_acc': (sum(r['match'] for r in ans) / len(ans)) if ans and not errors else None,
