@@ -19,10 +19,9 @@ import sys
 
 import pytest
 
-import szl_calibration
-import szl_conformal
-import szl_metric_contract as contract
-import szl_release_manifest as release
+from szl_substrate import szl_calibration, szl_conformal
+from szl_substrate import szl_metric_contract as contract
+from szl_substrate import szl_release_manifest as release
 
 TOLERANCE = 1e-9
 HELPERS = ["szl_calibration/1.0.0", "szl_conformal/1.0.0"]
@@ -344,16 +343,19 @@ def test_wrong_schema_label_helpers_and_contract_version_fail():
         assert release.verify_manifest(manifest, names, calibration, helpers, label)["valid"] is False
 
 
-@pytest.mark.parametrize("module_name", ["szl_metric_contract", "szl_release_manifest"])
+@pytest.mark.parametrize("module_name", ["szl_calibration", "szl_conformal", "szl_metric_contract", "szl_release_manifest"])
 def test_two_consumers_resolve_one_module_without_vendoring(module_name):
-    plain_consumers = {"szl_metric_contract": contract, "szl_release_manifest": release}
+    plain_consumers = {"szl_calibration": szl_calibration, "szl_conformal": szl_conformal,
+                       "szl_metric_contract": contract, "szl_release_manifest": release}
     plain_consumer = plain_consumers[module_name]
-    dynamic_consumer = importlib.import_module(module_name)
+    qualified_name = f"szl_substrate.{module_name}"
+    dynamic_consumer = importlib.import_module(qualified_name)
     assert plain_consumer is dynamic_consumer
-    assert plain_consumer is sys.modules[module_name]
-    assert dynamic_consumer is sys.modules[module_name]
+    assert plain_consumer is sys.modules[qualified_name]
+    assert dynamic_consumer is sys.modules[qualified_name]
+    assert plain_consumer.__name__ == qualified_name
     if module_name == "szl_release_manifest":
-        assert release.bind_artifact_digest.__module__ == "szl_metric_contract"
+        assert release.bind_artifact_digest.__module__ == "szl_substrate.szl_metric_contract"
         assert release._contract is contract
     source = inspect.getsource(plain_consumer)
     assert "except ImportError" not in source
