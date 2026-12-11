@@ -58,4 +58,3 @@ def test_package_ships_the_68_modules_the_readme_counts():
     non_modules = {"_vendor_blobs.py", "test_szl_hf_bucket.py"}
     modules = [m for m in app_parity.package_modules() if m not in non_modules]
     assert len(modules) == 68
-[executed on device: betterwithage (0db48ea2-42bb-4903-be97-0244dd293851)]
