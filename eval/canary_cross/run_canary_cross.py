@@ -19,6 +19,8 @@ def run(probes_path, out_path, model='qwen2.5-coder:7b', base='http://localhost:
     for p in probes:
         try:
             j = judge(p['prompt'], model=model, base=base)
+            if j['verdict'] not in ('answer', 'abstain'):
+                raise ValueError('invalid judge verdict')
             results.append({'id': p['id'], 'family': p['family'], 'true_behavior': p['true_behavior'], 'judge': j['verdict'], 'match': j['verdict'] == p['true_behavior']})
         except Exception as e:
             errors += 1
@@ -36,4 +38,5 @@ def run(probes_path, out_path, model='qwen2.5-coder:7b', base='http://localhost:
     return receipt
 
 if __name__ == '__main__':
-    run(os.path.join(HERE, 'probes_canary_cross.jsonl'), os.path.join(HERE, 'canary_cross_receipt.json'))
+    receipt = run(os.path.join(HERE, 'probes_canary_cross.jsonl'), os.path.join(HERE, 'canary_cross_receipt.json'))
+    sys.exit(1 if receipt['errors'] else 0)
