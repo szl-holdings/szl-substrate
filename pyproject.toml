@@ -31,7 +31,7 @@ dependencies = [
     # When absent, szl_dsse degrades to an honest UNSIGNED marker — it never
     # fabricates a signature — but signing is a first-class feature here so we
     # declare it as a hard dependency of the package.
-    "cryptography>=42",
+    "cryptography>=51.0.1",
 ]
 
 [project.optional-dependencies]
@@ -43,7 +43,7 @@ dev = [
 # set from the hash-locked requirements/ci/test.txt.
 test = [
     "pytest>=8",
-    "fastapi>=0.162.5",
+    "fastapi>=0.165.1",
     "starlette>=1.7.0",
     "httpx>=0.28.1",
 ]
@@ -55,7 +55,7 @@ test = [
 web = [
     # ASGI route modules (operator_shell_v4, szl_waqay, szl_yupay, ...). httpx backs
     # starlette.testclient and the szl_deepdive_gaps fleet roll-up.
-    "fastapi>=0.162.5",
+    "fastapi>=0.165.1",
     "starlette>=1.7.0",
     "httpx>=0.28.1",
 ]
@@ -73,7 +73,7 @@ sigstore = [
     "sigstore>=4.5.1",
 ]
 all = [
-    "fastapi>=0.162.5",
+    "fastapi>=0.165.1",
     "starlette>=1.7.0",
     "httpx>=0.28.1",
     "numpy>=2.2.6",
