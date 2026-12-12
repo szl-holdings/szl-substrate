@@ -169,4 +169,9 @@ class AbstentionCreditHead:
     def _validate_split_fingerprints(train_rows, held_out):
         fingerprints = [row[2] for row in train_rows] + [row[2] for row in held_out]
         if any(not isinstance(x, str) or not x for x in fingerprints):
-            raise ValueError("every row needs a nonempty parent/example fingerprint")\n        train_ids = {row[2] for row in train_rows}\n        held_out_ids = {row[2] for row in held_out}\n        overlap = train_ids & held_out_ids\n        if overlap:\n            raise ValueError(f\"train/held-out fingerprints overlap: {sorted(overlap)}\")\n
+            raise ValueError("every row needs a nonempty parent/example fingerprint")
+        train_ids = {row[2] for row in train_rows}
+        held_out_ids = {row[2] for row in held_out}
+        overlap = train_ids & held_out_ids
+        if overlap:
+            raise ValueError(f"train/held-out fingerprints overlap: {sorted(overlap)}")
