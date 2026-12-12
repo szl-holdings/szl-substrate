@@ -32,7 +32,7 @@ dependencies = [
     # When absent, szl_dsse degrades to an honest UNSIGNED marker — it never
     # fabricates a signature — but signing is a first-class feature here so we
     # declare it as a hard dependency of the package.
-    "cryptography>=51.0.1",
+    "cryptography>=51.0.1",  # release-branch dependency contract
 ]
 
 [project.optional-dependencies]
@@ -44,7 +44,7 @@ dev = [
 # set from the hash-locked requirements/ci/test.txt.
 test = [
     "pytest>=8",
-    "fastapi>=0.165.1",
+    "fastapi>=0.165.1",  # release-branch dependency contract
     "starlette>=1.7.0",
     "httpx>=0.28.1",
 ]
