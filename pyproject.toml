@@ -1,3 +1,4 @@
+# Branch dependency inputs aligned with the release manifest CI contract.
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
