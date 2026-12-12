@@ -1,3 +1,4 @@
+# Branch dependency inputs aligned with the release manifest CI contract.
 # Hash-locked dependencies for .github/workflows/ci.yml: the core dependency plus
 # the dev and web extras from pyproject.toml (same specifiers; enforced by
 # tests/test_ci_requirements.py), and hatchling + editables so the package

@@ -52,4 +52,9 @@ def test_cli_prints_json_and_rejects_bad_arguments(layout, capsys, tmp_path, mon
 
 
 def test_package_ships_the_68_modules_the_readme_counts():
-    assert len(app_parity.package_modules()) == 68
+    # _vendor_blobs.py (vendored blob data) and test_szl_hf_bucket.py (an
+    # in-package self-test) ship in src/szl_substrate but are not extracted
+    # shared modules; the README count of 68 covers only the extracted set.
+    non_modules = {"_vendor_blobs.py", "test_szl_hf_bucket.py"}
+    modules = [m for m in app_parity.package_modules() if m not in non_modules]
+    assert len(modules) == 68
