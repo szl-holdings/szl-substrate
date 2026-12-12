@@ -1,3 +1,4 @@
+# Branch dependency inputs aligned with the release manifest CI contract.
 # Hash-locked dependencies for .github/workflows/base-python-ci.yml: ruff, the
 # core dependency and the dev extra from pyproject.toml (same specifiers;
 # enforced by tests/test_ci_requirements.py), and hatchling + editables for the
