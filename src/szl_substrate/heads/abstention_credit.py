@@ -1,5 +1,3 @@
-[Reading 174 lines from start (total: 174 lines, 0 remaining)]
-
 """Abstention-credit head (V1) â propose-only implementation.
 
 No training fire, evaluation rerun, or serving integration is authorized by this module.
@@ -9,7 +7,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import random
 from typing import Any, Dict, Iterable, Mapping, Sequence
 
 CANONICAL_SENTENCE_PLACEHOLDER_SHA256 = None
@@ -172,6 +169,4 @@ class AbstentionCreditHead:
     def _validate_split_fingerprints(train_rows, held_out):
         fingerprints = [row[2] for row in train_rows] + [row[2] for row in held_out]
         if any(not isinstance(x, str) or not x for x in fingerprints):
-            raise ValueError("every row needs a nonempty parent/example fingerprint")
-        train_ids = {row
-[executed on device: betterwithage (0db48ea2-42bb-4903-be97-0244dd293851)]
+            raise ValueError("every row needs a nonempty parent/example fingerprint")\n        train_ids = {row[2] for row in train_rows}\n        held_out_ids = {row[2] for row in held_out}\n        overlap = train_ids & held_out_ids\n        if overlap:\n            raise ValueError(f\"train/held-out fingerprints overlap: {sorted(overlap)}\")\n
