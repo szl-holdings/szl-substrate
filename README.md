@@ -22,6 +22,10 @@ and [killinchu](https://github.com/szl-holdings/killinchu).**
 
 Doctrine v11 LOCKED (749/14/163) · Λ = Conjecture 1 (advisory) · SLSA L1 honest · L2 roadmap.
 
+## Scope and data boundary
+
+The repository is the installable shared substrate for a11oy and killinchu. The excerpt states no clinical or data-acceptance boundary. Whether it is non-clinical, whether it accepts patient data or PHI, and whether it is synthetic-only are UNKNOWN.
+
 ## Why this exists (honest problem statement)
 
 When this package started (July 2026), a11oy and killinchu shipped **69
@@ -85,6 +89,14 @@ commented out in both apps' `requirements.txt`, so their guarded imports
 resolve to the vendored copies. This package is the shared source the apps are
 meant to import, not the code they run today. Re-measure against your own
 checkouts with:
+
+## What this is NOT
+
+- The end state is not reached: the apps still keep local copies and import through a guarded shim with fallback to local.
+- The package does not contain all 69 shared files: `serve.py` is the per-app entrypoint and is L-tier "never move" by design.
+- The package is not fully byte-identical to the measured app copies: on 2026-11-06, 23 of 68 modules matched a11oy@c524ff3a and 24 of 68 matched killinchu@ee1a31cd.
+- Λ is not a theorem or a "green" signal: Conjecture 1 is advisory.
+- The repository is not at SLSA L2: the excerpt states SLSA L1 honest and L2 roadmap.
 
 ```bash
 python tools/app_parity.py a11oy=../a11oy killinchu=../killinchu
