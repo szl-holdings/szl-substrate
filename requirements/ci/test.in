@@ -12,5 +12,5 @@ pytest>=8
 starlette>=1.7.0
 hatchling
 editables
-fastapi>=0.168.3
+fastapi>=0.162.5
 httpx>=0.28.1
