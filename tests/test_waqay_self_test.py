@@ -6,16 +6,24 @@ still execute; signing is unavailable by design and no web route is exercised.
 from __future__ import annotations
 
 import copy
+import importlib
 from pathlib import Path
 import sys
 
 import pytest
 
-from szl_substrate import szl_waqay as waqay
+
+@pytest.fixture(scope="module")
+def waqay_module():
+    # The minimal base gate deliberately omits web dependencies. The full CI
+    # matrix installs the web extra and executes every case in this module.
+    pytest.importorskip("starlette.requests", reason="Waqay import needs the optional web extra")
+    return importlib.import_module("szl_substrate.szl_waqay")
 
 
 @pytest.fixture
-def offline_waqay(monkeypatch):
+def offline_waqay(monkeypatch, waqay_module):
+    waqay = waqay_module
     monkeypatch.setattr(waqay, "_HAVE_NUMPY", False)
     monkeypatch.setitem(sys.modules, "szl_dsse", None)
     monkeypatch.setitem(sys.modules, "szl_restraint", None)
@@ -66,8 +74,8 @@ def test_self_test_accepts_actual_demo(offline_waqay, capsys):
 
 
 @pytest.mark.parametrize("optimization", [1, 2])
-def test_optimized_module_refuses_before_self_test_work(optimization, capsys):
-    path = Path(waqay.__file__)
+def test_optimized_module_refuses_before_self_test_work(optimization, capsys, waqay_module):
+    path = Path(waqay_module.__file__)
     compiled = compile(path.read_text(), str(path), "exec", optimize=optimization)
     with pytest.raises(RuntimeError, match="without -O or -OO"):
         exec(compiled, {"__name__": "__main__", "__file__": str(path)})
