@@ -1006,7 +1006,11 @@ window.addEventListener('DOMContentLoaded',run);
 # ===========================================================================
 # Self-test (run: python szl_waqay.py)
 # ===========================================================================
-if __name__ == "__main__":
+def _self_test() -> None:
+    # The checks below use assertions; optimized execution must never report success.
+    if not __debug__:
+        raise RuntimeError("szl_waqay self-test requires Python without -O or -OO")
+
     print(f"szl_waqay self-test: numpy {'PRESENT' if _HAVE_NUMPY else 'ABSENT (pure-Python path)'}")
 
     # 1. data-oblivious codebook depends only on (bits, dim).
@@ -1050,7 +1054,10 @@ if __name__ == "__main__":
     # 7. demo end-to-end (the served tab path).
     d = demo()
     assert d["ok"] and d["compression_MEASURED"]["ratio"] > 1.0, d
-    assert d["recall_MODELED"]["recall@1"] < 1.0 or True, "modeled bound surfaced"
+    modeled = d["recall_MODELED"]
+    recall = modeled["recall@1"]
+    assert type(recall) in (int, float) and 0.0 <= recall < 1.0, "modeled recall must be finite and in [0, 1)"
+    assert modeled["label"] == "MODELED", "modeled recall must retain its MODELED label"
     assert d["doctrine"]["locked_count"] == 8, "locked must be EXACTLY 8"
 
     # 8. no user-visible internal codenames in the served tab. The banned
@@ -1066,3 +1073,7 @@ if __name__ == "__main__":
     print("szl_waqay: ALL OK — data-oblivious codebook; online add; MEASURED "
           f"compression={comp['ratio']}x; measured recall@10={meas['recall@k']}; "
           "signed receipts + restraint; locked=8; trust<1.0; 0 codenames.")
+
+
+if __name__ == "__main__":
+    _self_test()
